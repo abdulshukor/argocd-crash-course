@@ -6,7 +6,7 @@ metadata:
     app: bookstore-backend
 
 spec:
-  replicas: 2
+  replicas: 1
   revisionHistoryLimit: 5
 
   selector:
@@ -22,11 +22,11 @@ spec:
       automountServiceAccountToken: false
 
       securityContext:
-      runAsNonRoot: true
-      runAsUser: 1000
-      runAsGroup: 1000
-      seccompProfile:
-        type: RuntimeDefault
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
 
       containers:
         - name: backend
