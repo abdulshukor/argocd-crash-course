@@ -36,7 +36,7 @@ spec:
 
       containers:
         - name: frontend
-          image: ghcr.io/abdulshukor/ab-bookstore-frontend:latest
+          image: ghcr.io/abdulshukor/ab-bookhub-frontend
           imagePullPolicy: Always
 
           ports:
