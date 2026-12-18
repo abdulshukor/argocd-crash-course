@@ -1,0 +1,14 @@
+{
+  "build": {
+    "context": "..",
+    "dockerfile": "Dockerfile"
+  },
+  "postCreateCommand": "scripts/setup",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:3": {}
+  },
+  "forwardPorts": [
+    22001,
+    22002
+  ]
+}

@@ -1,0 +1,13 @@
+[tools]
+argocd = "latest"
+helm = "latest"
+k3d = "latest"
+kubectx = "latest"
+kubens = "latest"
+pipx = "latest"
+pre-commit = "latest"
+python = "latest"
+
+
+[hooks]
+enter = "bash ./scripts/setup_project"
