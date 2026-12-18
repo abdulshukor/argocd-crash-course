@@ -39,10 +39,18 @@ spec:
           image: ghcr.io/abdulshukor/ab-bookhub-frontend
           imagePullPolicy: Always
 
+          # env:
+          #   - name: BACKEND_URL
+          #     value: "http://bookstore-backend:22002"
+          #
           ports:
             - name: http
               containerPort: 21001
               protocol: TCP
+
+          envFrom:
+            - configMapRef:
+                name: bookstore-frontend-config
 
           securityContext:
             privileged: false
