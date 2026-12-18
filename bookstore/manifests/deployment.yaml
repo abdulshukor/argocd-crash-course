@@ -6,7 +6,7 @@ metadata:
     app: bookstore-frontend
 
 spec:
-  replicas: 2
+  replicas: 3
   revisionHistoryLimit: 5
 
   selector:
