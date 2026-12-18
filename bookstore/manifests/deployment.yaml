@@ -1,9 +1,9 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: bookhub-frontend
+  name: bookstore-frontend
   labels:
-    app: bookhub-frontend
+    app: bookstore-frontend
 
 spec:
   replicas: 2
@@ -11,7 +11,7 @@ spec:
 
   selector:
     matchLabels:
-      app: bookhub-frontend
+      app: bookstore-frontend
 
   strategy:
     type: RollingUpdate
@@ -22,7 +22,7 @@ spec:
   template:
     metadata:
       labels:
-        app: bookhub-frontend
+        app: bookstore-frontend
 
     spec:
       automountServiceAccountToken: false
@@ -36,7 +36,7 @@ spec:
 
       containers:
         - name: frontend
-          image: ghcr.io/abdulshukor/ab-bookhub-frontend:latest
+          image: ghcr.io/abdulshukor/ab-bookstore-frontend:latest
           imagePullPolicy: Always
 
           ports:
