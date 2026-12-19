@@ -9,7 +9,7 @@ spec:
   source:
     repoURL: https://github.com/abdulshukor/argocd.git
     targetRevision: main
-    path: apps/bookstore/manifests/environments/prod
+    path: bookstore-kustomize/bookstore/manifests/environments/prod
 
   destination:
     server: https://kubernetes.default.svc
