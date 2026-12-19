@@ -2,7 +2,11 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
   name: bookstore-prod
+  # annotations:
+  #   argocd.argoproj.io/sync-options: Prune=confirm,Delete=confirm
   namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
 spec:
   project: default
 
@@ -21,3 +25,5 @@ spec:
       selfHeal: true
     syncOptions:
       - CreateNamespace=true
+      # - Prune=confirm
+      # - Delete=confirm
