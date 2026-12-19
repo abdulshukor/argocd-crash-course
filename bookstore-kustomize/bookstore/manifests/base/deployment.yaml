@@ -22,7 +22,7 @@ spec:
 
           ports:
             - name: http
-              containerPort: 80
+              containerPort: 21001
 
           resources:
             requests:
