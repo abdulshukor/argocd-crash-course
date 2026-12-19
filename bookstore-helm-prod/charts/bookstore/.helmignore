@@ -1,0 +1,9 @@
+# Files excluded from chart packaging
+.git/
+.gitignore
+.DS_Store
+*.swp
+*.tmp
+*.bak
+.idea/
+.vscode/

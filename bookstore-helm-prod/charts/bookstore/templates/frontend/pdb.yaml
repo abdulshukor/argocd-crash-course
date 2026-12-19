@@ -1,0 +1,19 @@
+{{- $ctx := dict "root" . "component" "frontend" -}}
+{{- $v := .Values.frontend -}}
+{{- if $v.pdb.enabled }}
+{{- $min := ternary $v.autoscaling.minReplicas $v.replicaCount $v.autoscaling.enabled }}
+{{- if ge (int $v.pdb.minAvailable) (int $min) }}
+{{- fail "pdb.minAvailable must be less than the minimum replica count" }}
+{{- end }}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "bookstore.name" $ctx }}
+  labels:
+    {{- include "bookstore.labels" $ctx | nindent 4 }}
+spec:
+  minAvailable: {{ $v.pdb.minAvailable }}
+  selector:
+    matchLabels:
+      {{- include "bookstore.selectorLabels" $ctx | nindent 6 }}
+{{- end }}

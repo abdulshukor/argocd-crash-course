@@ -1,0 +1,36 @@
+{{- if .Values.ingress.enabled }}
+{{- $front := dict "root" . "component" "frontend" }}
+{{- $back := dict "root" . "component" "backend" }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: {{ .Release.Name }}
+spec:
+  ingressClassName: {{ .Values.ingress.className | quote }}
+  {{- if .Values.ingress.tlsSecretName }}
+  tls:
+    - hosts:
+        - {{ .Values.ingress.host | quote }}
+      secretName: {{ .Values.ingress.tlsSecretName | quote }}
+  {{- end }}
+  rules:
+    - host: {{ .Values.ingress.host | quote }}
+      http:
+        paths:
+          {{- if .Values.ingress.apiEnabled }}
+          - path: {{ .Values.ingress.apiPath | quote }}
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "bookstore.name" $back }}
+                port:
+                  number: {{ .Values.backend.service.port }}
+          {{- end }}
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: {{ include "bookstore.name" $front }}
+                port:
+                  number: {{ .Values.frontend.service.port }}
+{{- end }}

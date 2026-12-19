@@ -1,0 +1,25 @@
+production: false
+frontend:
+  replicaCount: 1
+  autoscaling:
+    enabled: false
+    minReplicas: 1
+    maxReplicas: 6
+  pdb:
+    enabled: false
+    minAvailable: 1
+  topologySpread:
+    enabled: false
+backend:
+  replicaCount: 1
+  autoscaling:
+    enabled: false
+    minReplicas: 1
+    maxReplicas: 6
+  pdb:
+    enabled: false
+    minAvailable: 1
+  topologySpread:
+    enabled: false
+networkPolicy:
+  enabled: false

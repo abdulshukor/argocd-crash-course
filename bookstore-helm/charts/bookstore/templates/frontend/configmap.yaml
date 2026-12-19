@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "bookstore.frontend.name" . }}-config
+  labels:
+    {{- include "bookstore.frontend.labels" . | nindent 4 }}
+
+data:
+  BACKEND_URL: "http://{{ include "bookstore.backend.name" . }}:{{ .Values.backend.service.port }}"

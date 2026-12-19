@@ -1,0 +1,73 @@
+{{- $ctx := dict "root" . "component" "backend" -}}
+{{- $v := .Values.backend -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "bookstore.name" $ctx }}
+  labels:
+    {{- include "bookstore.labels" $ctx | nindent 4 }}
+spec:
+  {{- if not $v.autoscaling.enabled }}
+  replicas: {{ $v.replicaCount }}
+  {{- end }}
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      {{- include "bookstore.selectorLabels" $ctx | nindent 6 }}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        {{- include "bookstore.labels" $ctx | nindent 8 }}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        {{- toYaml $v.podSecurityContext | nindent 8 }}
+      {{- if $v.topologySpread.enabled }}
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              {{- include "bookstore.selectorLabels" $ctx | nindent 14 }}
+      {{- end }}
+      containers:
+        - name: backend
+          image: {{ include "bookstore.image" $v.image | quote }}
+          imagePullPolicy: {{ $v.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: {{ $v.containerPort }}
+              protocol: TCP
+          securityContext:
+            {{- toYaml $v.securityContext | nindent 12 }}
+          resources:
+            {{- toYaml $v.resources | nindent 12 }}
+          {{- if $v.probes.startup.enabled }}
+          startupProbe:
+            {{- include "bookstore.probe" $v.probes.startup | nindent 12 }}
+          {{- end }}
+          {{- if $v.probes.readiness.enabled }}
+          readinessProbe:
+            {{- include "bookstore.probe" $v.probes.readiness | nindent 12 }}
+          {{- end }}
+          {{- if $v.probes.liveness.enabled }}
+          livenessProbe:
+            {{- include "bookstore.probe" $v.probes.liveness | nindent 12 }}
+          {{- end }}
+          {{- if $v.tmpVolume }}
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+          {{- end }}
+      {{- if $v.tmpVolume }}
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 128Mi
+      {{- end }}

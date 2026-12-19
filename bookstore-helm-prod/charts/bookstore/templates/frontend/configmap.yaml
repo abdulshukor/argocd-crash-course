@@ -1,0 +1,10 @@
+{{- $front := dict "root" . "component" "frontend" -}}
+{{- $back := dict "root" . "component" "backend" -}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "bookstore.name" $front }}-config
+  labels:
+    {{- include "bookstore.labels" $front | nindent 4 }}
+data:
+  BACKEND_URL: {{ printf "http://%s:%v" (include "bookstore.name" $back) .Values.backend.service.port | quote }}
