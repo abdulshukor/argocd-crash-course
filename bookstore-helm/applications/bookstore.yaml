@@ -12,11 +12,6 @@ spec:
     targetRevision: main
     path: bookstore-helm/charts/bookstore
 
-    # helm:
-    #   releaseName: bookstore-helm
-    #   valueFiles:
-    #     - values.yaml
-
   destination:
     server: https://kubernetes.default.svc
     namespace: bookstore-helm
