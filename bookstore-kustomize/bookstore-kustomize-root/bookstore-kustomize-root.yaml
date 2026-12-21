@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: bookstore-kustomize-app
+  name: bookstore-kustomize-root
   namespace: argocd
   finalizers:
     - resources-finalizer.argocd.argoproj.io
