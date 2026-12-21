@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: bookstore
+  name: bookstore-plain
   namespace: argocd
 
 spec:
@@ -10,13 +10,13 @@ spec:
   source:
     repoURL: https://github.com/abdulshukor/argocd-crash-course.git
     targetRevision: main
-    path: bookstore/manifests
+    path: bookstore-plain/manifests
     directory:
       recurse: true
 
   destination:
     server: https://kubernetes.default.svc
-    namespace: bookstore
+    namespace: bookstore-plain
 
   # syncPolicy:
   #   automated:
