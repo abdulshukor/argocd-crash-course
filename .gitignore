@@ -1,0 +1,95 @@
+# =============================================================================
+# Secrets and Credentials
+# =============================================================================
+.env
+.env.*
+!.env.example
+!.env.template
+
+secrets/
+credentials/
+.secret/
+*.secret.yaml
+*.secret.yml
+*.secrets.yaml
+*.secrets.yml
+!*.secret.example.yaml
+!*.secret.example.yml
+
+# =============================================================================
+# SSH Keys and Certificates
+# =============================================================================
+.ssh/
+id_rsa
+id_ed25519
+id_ecdsa
+id_dsa
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+
+# =============================================================================
+# Kubernetes and Argo CD Credentials
+# =============================================================================
+.kube/
+kubeconfig
+kubeconfig.yaml
+kubeconfig-*.yaml
+.argocd/
+argocd-config
+argocd-repo-secret.yaml
+repository-secret.yaml
+repo-creds-secret.yaml
+
+# =============================================================================
+# Helm Generated Files
+# =============================================================================
+*.tgz
+*.prov
+
+# =============================================================================
+# Generated Manifests
+# =============================================================================
+rendered/
+generated/
+output/
+out/
+
+# =============================================================================
+# IDE and Editor Files
+# =============================================================================
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+!.vscode/tasks.json
+*.swp
+*.swo
+*.swn
+*~
+
+# =============================================================================
+# Operating System Files
+# =============================================================================
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+
+# =============================================================================
+# Temporary Files, Logs, and Backups
+# =============================================================================
+*.log
+*.tmp
+*.temp
+*.bak
+*.backup
+*.orig
+.cache/
+.tmp/
+tmp/
+logs/
+
