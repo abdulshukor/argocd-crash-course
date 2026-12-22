@@ -1,0 +1,24 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: bookstore-private-ssh
+  namespace: argocd
+
+spec:
+  project: default
+
+  source:
+    repoURL: git@github.com:abdulshukor/argocd-crash-course-private-repo.git
+    targetRevision: main
+    path: bookstore-plain/manifests
+
+    directory:
+      recurse: true
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: bookstore-private
+
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true
