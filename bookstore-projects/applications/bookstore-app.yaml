@@ -1,0 +1,21 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: bookstore-project
+  namespace: argocd
+
+spec:
+  project: bookstore
+
+  source:
+    repoURL: https://github.com/abdulshukor/argocd-crash-course.git
+    targetRevision: main
+    path: bookstore-helm/charts/bookstore
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: bookstore-project
+
+  syncPolicy:
+    syncOptions:
+      - CreateNamespace=true

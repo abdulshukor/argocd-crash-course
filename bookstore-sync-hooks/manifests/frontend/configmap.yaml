@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bookstore-frontend-config
+  labels:
+    app: bookstore-frontend
+data:
+  BACKEND_URL: "http://bookstore-backend:22002"

@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: bookstore
+  namespace: argocd
+
+spec:
+  description: Project for Bookstore applications
+
+  sourceRepos:
+    - https://github.com/abdulshukor/argocd-crash-course.git
+
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: bookstore-project
+
+  clusterResourceWhitelist:
+    - group: ""
+      kind: Namespace
