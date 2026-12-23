@@ -4,7 +4,8 @@ metadata:
   name: bookstore-presync
   annotations:
     argocd.argoproj.io/hook: PreSync
-    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+    # argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
 
 spec:
   backoffLimit: 0
