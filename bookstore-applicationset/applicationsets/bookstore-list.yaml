@@ -1,0 +1,36 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: bookstore-list
+  namespace: argocd
+
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+
+  generators:
+    - list:
+        elements:
+          - env: dev
+          - env: staging
+          - env: prod
+
+  template:
+    metadata:
+      name: "bookstore-applicationset-{{ .env }}"
+
+    spec:
+      project: default
+
+      source:
+        repoURL: https://github.com/abdulshukor/argocd-crash-course.git
+        targetRevision: main
+        path: "bookstore-applicationset/manifests/environments/{{ .env }}"
+
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "bookstore-applicationset-{{ .env }}"
+
+      syncPolicy:
+        syncOptions:
+          - CreateNamespace=true
