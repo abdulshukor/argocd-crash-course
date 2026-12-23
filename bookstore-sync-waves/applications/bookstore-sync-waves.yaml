@@ -18,3 +18,7 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: bookstore-sync-waves
+
+  # syncPolicy:
+  #   syncOptions:
+  #     - CreateNamespace=true
