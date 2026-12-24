@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: argocd-rbac-cm
+  namespace: argocd
+
+data:
+  policy.csv: |
+    p, role:developer, applications, get, bookstore/*, allow
+    p, role:developer, applications, sync, bookstore/*, allow
+
+    g, developer, role:developer

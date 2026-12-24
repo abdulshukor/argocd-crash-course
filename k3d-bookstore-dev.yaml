@@ -1,0 +1,54 @@
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+
+metadata:
+  name: bookstore-dev
+
+# Number of control-plane and worker nodes.
+servers: 1
+agents: 1
+
+# Reuse the management cluster's Docker network
+# to enable communication between the two clusters.
+network: k3d-argocd-cluster
+
+# Assign a fixed host port for the Kubernetes API server
+# instead of allowing K3d to assign a random port.
+kubeAPI:
+  hostPort: "22003"
+
+options:
+  k3s:
+    extraArgs:
+      # Disable the default Traefik Ingress Controller.
+      - arg: --disable=traefik
+        nodeFilters:
+          - server:*
+
+  kubeconfig:
+    # Automatically add the cluster to the kubeconfig.
+    updateDefaultKubeconfig: true
+
+    # Keep the current Kubernetes context unchanged.
+    switchCurrentContext: false
+
+# NOTE:
+# Our original Argo CD cluster worked without additional network
+# configuration because Argo CD communicates with its own Kubernetes
+# API server internally using https://kubernetes.default.svc.
+#
+# The bookstore-dev cluster is a separate Kubernetes cluster.
+# Therefore, Argo CD requires network connectivity and a reachable
+# Kubernetes API endpoint to communicate with it.
+#
+# The shared Docker network enables communication between the clusters.
+#
+# The fixed host port 22003 provides a predictable API port instead
+# of a randomly assigned port. It is optional and does not resolve
+# the connectivity issue by itself.
+#
+# Argo CD must still be registered with a reachable API server address.
+#
+# Port 22001: Argo CD UI and CLI access.
+# Port 22003: Target cluster's externally published Kubernetes API.
+# Port 6443:  Internal Kubernetes API server port.
