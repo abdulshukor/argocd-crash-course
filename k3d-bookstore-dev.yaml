@@ -15,6 +15,7 @@ network: k3d-argocd-cluster
 # Assign a fixed host port for the Kubernetes API server
 # instead of allowing K3d to assign a random port.
 kubeAPI:
+  host: "host.docker.internal"
   hostPort: "22003"
 
 options:
@@ -25,12 +26,12 @@ options:
         nodeFilters:
           - server:*
 
-  kubeconfig:
-    # Automatically add the cluster to the kubeconfig.
-    updateDefaultKubeconfig: true
+  # kubeconfig:
+  # Automatically add the cluster to the kubeconfig.
+  # updateDefaultKubeconfig: true
 
-    # Keep the current Kubernetes context unchanged.
-    switchCurrentContext: false
+  # Keep the current Kubernetes context unchanged.
+  # switchCurrentContext: false
 
 # NOTE:
 # Our original Argo CD cluster worked without additional network
