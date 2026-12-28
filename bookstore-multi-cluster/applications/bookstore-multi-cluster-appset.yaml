@@ -1,0 +1,41 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: bookstore-multi-cluster
+  namespace: argocd
+
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+
+  generators:
+    - list:
+        elements:
+          - cluster: in-cluster
+            env: local
+
+          - cluster: bookstore-dev
+            env: remote
+
+  template:
+    metadata:
+      name: "bookstore-{{ .env }}"
+
+    spec:
+      project: default
+
+      source:
+        repoURL: https://github.com/abdulshukor/argocd-crash-course.git
+        targetRevision: main
+        path: bookstore-helm/charts/bookstore
+
+      destination:
+        name: "{{ .cluster }}"
+        namespace: bookstore
+
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true

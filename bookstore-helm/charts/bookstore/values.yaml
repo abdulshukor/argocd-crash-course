@@ -1,5 +1,5 @@
 frontend:
-  replicaCount: 2
+  replicaCount: 1
 
   image:
     repository: ghcr.io/abdulshukor/ab-bookhub-frontend
@@ -35,7 +35,7 @@ frontend:
       memory: 256Mi
 
 backend:
-  replicaCount: 2
+  replicaCount: 1
 
   image:
     repository: ghcr.io/abdulshukor/ab-bookhub-backend
