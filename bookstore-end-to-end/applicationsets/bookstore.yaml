@@ -1,0 +1,44 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: bookstore-end-to-end
+  namespace: argocd
+
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+
+  generators:
+    - list:
+        elements:
+          - env: dev
+          - env: staging
+          - env: prod
+
+  template:
+    metadata:
+      name: "bookstore-e2e-{{ .env }}"
+
+    spec:
+      project: default
+
+      source:
+        repoURL: https://github.com/abdulshukor/argocd-crash-course.git
+        targetRevision: main
+        path: bookstore-end-to-end/charts/bookstore
+
+        helm:
+          valueFiles:
+            - "../../environments/{{ .env }}/values.yaml"
+
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "bookstore-e2e-{{ .env }}"
+
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+
+        syncOptions:
+          - CreateNamespace=true

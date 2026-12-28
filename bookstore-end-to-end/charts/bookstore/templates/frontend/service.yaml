@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "bookstore.frontend.name" . }}
+  labels:
+    {{- include "bookstore.frontend.labels" . | nindent 4 }}
+
+spec:
+  type: {{ .Values.frontend.service.type }}
+
+  selector:
+    {{- include "bookstore.frontend.labels" . | nindent 4 }}
+
+  ports:
+    - name: http
+      port: {{ .Values.frontend.service.port }}
+      targetPort: http
+      protocol: TCP
