@@ -1,15 +1,20 @@
+# K3d configuration for the Argo CD management cluster.
 apiVersion: k3d.io/v1alpha5
 kind: Simple
 
 metadata:
   name: argocd-cluster
 
+# Define the number of control-plane and worker nodes.
 servers: 1
 agents: 1
 
 options:
   k3s:
     extraArgs:
+      # Disable the default Traefik Ingress Controller
       - arg: --disable=traefik
+
+        # Apply this argument to all control-plane nodes.
         nodeFilters:
           - server:*
